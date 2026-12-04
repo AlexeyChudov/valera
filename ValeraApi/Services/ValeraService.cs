@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using ValeraApi.Data;
 using ValeraApi.Models;
+using ValeraApi.DTOs;
 
 namespace ValeraApi.Services;
 
@@ -18,13 +19,19 @@ public class ValeraService
         return await _context.Valeras.ToListAsync();
     }
 
+    public async Task<List<Valera>> GetMineAsync(int userId)
+    {
+        return await _context.Valeras.Where(valera => valera.OwnerUserId == userId).ToListAsync();
+    }
+
     public async Task<Valera?> GetByIdAsync(int id)
     {
         return await _context.Valeras.FindAsync(id);
     }
 
-    public async Task<Valera> CreateAsync(Valera valera)
+    public async Task<Valera> CreateAsync(Valera valera, int ownerUserId)
     {
+        valera.OwnerUserId = ownerUserId;
         _context.Valeras.Add(valera);
 
         await _context.SaveChangesAsync();
@@ -46,6 +53,15 @@ public class ValeraService
         await _context.SaveChangesAsync();
 
         return true;
+    }
+
+    public async Task<Valera?> UpdateAsync(int id, ValeraCreateDto dto)
+    {
+        var valera = await _context.Valeras.FindAsync(id);
+        if (valera is null) return null;
+        valera.UpdateProfile(dto.Name, dto.Health, dto.Alcohol, dto.Happiness, dto.Fatigue, dto.Money);
+        await _context.SaveChangesAsync();
+        return valera;
     }
 
     public async Task<Valera?> ExecuteActionAsync(

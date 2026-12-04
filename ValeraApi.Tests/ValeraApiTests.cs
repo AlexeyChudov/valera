@@ -26,7 +26,11 @@ public class ValeraTests
     public void GoToWork_ShouldFail_WhenAlcoholTooHigh()
     {
         var valera = new Valera(
-            alcohol: 50);
+            health: 100,
+            alcohol: 50,
+            happiness: 0,
+            fatigue: 0,
+            money: 0);
 
         Assert.Throws<InvalidOperationException>(
             () => valera.GoToWork());
@@ -36,7 +40,11 @@ public class ValeraTests
     public void GoToWork_ShouldFail_WhenTooTired()
     {
         var valera = new Valera(
-            fatigue: 10);
+            health: 100,
+            alcohol: 0,
+            happiness: 0,
+            fatigue: 10,
+            money: 0);
 
         Assert.Throws<InvalidOperationException>(
             () => valera.GoToWork());
@@ -46,9 +54,11 @@ public class ValeraTests
     public void ContemplateNature_ShouldChangeState()
     {
         var valera = new Valera(
+            health: 100,
             alcohol: 30,
             happiness: 0,
-            fatigue: 0);
+            fatigue: 0,
+            money: 0);
 
         valera.ContemplateNature();
 
@@ -80,7 +90,10 @@ public class ValeraTests
     public void SingInMetro_ShouldGiveExtraMoney_WhenAlcoholBetween40And70()
     {
         var valera = new Valera(
+            health: 100,
             alcohol: 50,
+            happiness: 0,
+            fatigue: 0,
             money: 0);
 
         valera.SingInMetro();
@@ -95,7 +108,9 @@ public class ValeraTests
         var valera = new Valera(
             health: 50,
             alcohol: 20,
-            fatigue: 70);
+            happiness: 0,
+            fatigue: 70,
+            money: 0);
 
         valera.Sleep();
 

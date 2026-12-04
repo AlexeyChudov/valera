@@ -132,3 +132,13 @@
 /home/alex/university/web/lab1/valera/ValeraApi/obj/Debug/net8.0/ValeraApi.pdb
 /home/alex/university/web/lab1/valera/ValeraApi/obj/Debug/net8.0/ValeraApi.genruntimeconfig.cache
 /home/alex/university/web/lab1/valera/ValeraApi/obj/Debug/net8.0/ref/ValeraApi.dll
+/home/alex/university/web/lab1/valera/ValeraApi/obj/Debug/net8.0/ValeraApi.sourcelink.json
+/home/alex/university/web/lab1/valera/ValeraApi/bin/Debug/net8.0/package-lock.json
+/home/alex/university/web/lab1/valera/ValeraApi/bin/Debug/net8.0/Microsoft.AspNetCore.Authentication.JwtBearer.dll
+/home/alex/university/web/lab1/valera/ValeraApi/bin/Debug/net8.0/Microsoft.IdentityModel.Abstractions.dll
+/home/alex/university/web/lab1/valera/ValeraApi/bin/Debug/net8.0/Microsoft.IdentityModel.JsonWebTokens.dll
+/home/alex/university/web/lab1/valera/ValeraApi/bin/Debug/net8.0/Microsoft.IdentityModel.Logging.dll
+/home/alex/university/web/lab1/valera/ValeraApi/bin/Debug/net8.0/Microsoft.IdentityModel.Protocols.dll
+/home/alex/university/web/lab1/valera/ValeraApi/bin/Debug/net8.0/Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+/home/alex/university/web/lab1/valera/ValeraApi/bin/Debug/net8.0/Microsoft.IdentityModel.Tokens.dll
+/home/alex/university/web/lab1/valera/ValeraApi/bin/Debug/net8.0/System.IdentityModel.Tokens.Jwt.dll

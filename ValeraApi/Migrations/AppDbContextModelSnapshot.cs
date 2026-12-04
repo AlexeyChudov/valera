@@ -37,9 +37,44 @@ namespace ValeraApi.Migrations
                     b.Property<decimal>("Money")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("OwnerUserId")
+                        .HasColumnType("INTEGER");
+
                     b.HasKey("Id");
 
+                    b.HasIndex("OwnerUserId");
+
                     b.ToTable("Valeras");
+                });
+
+            modelBuilder.Entity("ValeraApi.Models.AppUser", b =>
+                {
+                    b.Property<int>("Id").ValueGeneratedOnAdd().HasColumnType("INTEGER");
+                    b.Property<string>("Email").IsRequired().HasMaxLength(256).HasColumnType("TEXT");
+                    b.Property<string>("PasswordHash").IsRequired().HasColumnType("TEXT");
+                    b.Property<string>("Role").IsRequired().HasColumnType("TEXT");
+                    b.Property<string>("Username").IsRequired().HasMaxLength(80).HasColumnType("TEXT");
+                    b.HasKey("Id");
+                    b.HasIndex("Email").IsUnique();
+                    b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("ValeraApi.Models.RefreshToken", b =>
+                {
+                    b.Property<int>("Id").ValueGeneratedOnAdd().HasColumnType("INTEGER");
+                    b.Property<DateTime>("CreatedAtUtc").HasColumnType("TEXT");
+                    b.Property<DateTime>("ExpiresAtUtc").HasColumnType("TEXT");
+                    b.Property<string>("TokenHash").IsRequired().HasMaxLength(64).HasColumnType("TEXT");
+                    b.Property<int>("UserId").HasColumnType("INTEGER");
+                    b.Property<DateTime?>("RevokedAtUtc").HasColumnType("TEXT");
+                    b.HasKey("Id");
+                    b.HasIndex("TokenHash").IsUnique();
+                    b.ToTable("RefreshTokens");
                 });
 #pragma warning restore 612, 618
         }

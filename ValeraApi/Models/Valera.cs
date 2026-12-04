@@ -2,7 +2,13 @@ namespace ValeraApi.Models;
 
 public class Valera
 {
+    public const string DefaultName = "Валера";
+
     public int Id { get; set; }
+
+    public int? OwnerUserId { get; set; }
+
+    public string Name { get; private set; } = DefaultName;
 
     public int Health { get; private set; }
 
@@ -28,13 +34,20 @@ public class Valera
         int alcohol,
         int happiness,
         int fatigue,
-        decimal money)
+        decimal money,
+        string? name = null)
     {
+        Name = string.IsNullOrWhiteSpace(name)
+            ? DefaultName
+            : name.Trim();
+
         Health = health;
         Alcohol = alcohol;
         Happiness = happiness;
         Fatigue = fatigue;
         Money = money;
+
+        Normalize();
     }
 
     public void GoToWork()
@@ -135,6 +148,17 @@ public class Valera
         Alcohol -= 50;
         Fatigue -= 70;
 
+        Normalize();
+    }
+
+    public void UpdateProfile(string? name, int health, int alcohol, int happiness, int fatigue, decimal money)
+    {
+        Name = string.IsNullOrWhiteSpace(name) ? DefaultName : name.Trim();
+        Health = health;
+        Alcohol = alcohol;
+        Happiness = happiness;
+        Fatigue = fatigue;
+        Money = money;
         Normalize();
     }
 

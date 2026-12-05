@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: valera-api
+    runtime: docker
+    dockerfilePath: ./ValeraApi/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ASPNETCORE_URLS
+        value: http://+:10000
+      - key: ASPNETCORE_FORWARDEDHEADERS_ENABLED
+        value: "true"
+      - key: Jwt__Issuer
+        value: ValeraApi
+      - key: Jwt__Audience
+        value: ValeraFrontend
+      - key: Jwt__Key
+        generateValue: true
+      - key: Cors__FrontendOrigin
+        sync: false
+      - key: BootstrapAdmin__Email
+        sync: false
+      - key: BootstrapAdmin__Password
+        sync: false

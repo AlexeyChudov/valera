@@ -18,7 +18,7 @@ if (Encoding.UTF8.GetByteCount(jwtKey) < 32)
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
-            options.TokenValidationParameters = new TokenValidationParameters
+        options.TokenValidationParameters = new TokenValidationParameters
         {
             ValidateIssuer = true,
             ValidateAudience = true,
@@ -48,14 +48,21 @@ builder.Services.AddAuthorization();
 builder.Services.AddScoped<IPasswordHasher<AppUser>, PasswordHasher<AppUser>>();
 builder.Services.AddScoped<TokenService>();
 
-// CORS для React dev-сервера
+var frontendOrigins = new[]
+{
+    "http://localhost:5173",
+    "http://127.0.0.1:5173"
+};
+var deployedFrontendOrigin = builder.Configuration["Cors:FrontendOrigin"];
+if (!string.IsNullOrWhiteSpace(deployedFrontendOrigin))
+    frontendOrigins = [.. frontendOrigins, deployedFrontendOrigin];
+
+// CORS
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("Frontend", policy =>
         policy
-            .WithOrigins(
-                "http://localhost:5173",
-                "http://127.0.0.1:5173")
+            .WithOrigins(frontendOrigins)
             .AllowAnyHeader()
             .AllowAnyMethod()
             .AllowCredentials());
@@ -120,5 +127,6 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.MapControllers();
+app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 
 app.Run();

@@ -8,7 +8,7 @@ using ValeraApi.Services;
 namespace ValeraApi.Controllers;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/Valera")]
 [Authorize]
 public class ValeraController : ControllerBase
 {
@@ -19,20 +19,26 @@ public class ValeraController : ControllerBase
         _service = service;
     }
 
+    [Authorize(Roles = "User")]
+    [HttpGet("my")]
+    public async Task<ActionResult<List<Valera>>> GetMyValeras()
+    {
+        return await _service.GetMineAsync(CurrentUserId);
+    }
+
+
+
+
     [HttpGet]
     [Authorize(Roles = "Admin")]
     public async Task<ActionResult<List<Valera>>> GetAll()
     {
+
         var valeras = await _service.GetAllAsync();
 
         return Ok(valeras);
     }
 
-    [HttpGet("my")]
-    public async Task<ActionResult<List<Valera>>> GetMine()
-    {
-        return Ok(await _service.GetMineAsync(CurrentUserId));
-    }
 
     [HttpGet("{id:int}")]
     public async Task<ActionResult<Valera>> GetById(int id)
@@ -49,35 +55,40 @@ public class ValeraController : ControllerBase
         return Ok(valera);
     }
 
+
     [HttpPost]
-    public async Task<ActionResult<Valera>> Create(
-        ValeraCreateDto dto)
+    [Authorize("User")]
+    public async Task<ActionResult<Valera>> Create(ValeraCreateDto req)
     {
-        var valera = new Valera(
-            dto.Health,
-            dto.Alcohol,
-            dto.Happiness,
-            dto.Fatigue,
-            dto.Money,
-            dto.Name);
+        Valera valera = new Valera(
+            req.Health,
+            req.Alcohol,
+            req.Happiness,
+            req.Fatigue,
+            req.Money,
+            req.Name
+        );
 
-        var createdValera =
-            await _service.CreateAsync(valera, CurrentUserId);
-
-        return CreatedAtAction(
-            nameof(GetById),
-            new { id = createdValera.Id },
-            createdValera);
+        var createdValera = await _service.CreateAsync(valera, CurrentUserId);
+        return Ok(createdValera);
     }
 
-    [HttpDelete("{id:int}")]
-    public async Task<IActionResult> Delete(int id)
-    {
-        var existing = await _service.GetByIdAsync(id);
-        if (existing is null) return NotFound();
-        if (!CanAccess(existing)) return Forbid();
-        var deleted = await _service.DeleteAsync(id);
 
+    [HttpDelete("id:int")]
+    public async Task<ActionResult> Delete(int valeraId)
+    {
+        Valera? valera = await _service.GetByIdAsync(valeraId);
+        if (valera == null)
+        {
+            return NotFound();
+        }
+
+        if (!CanAccess(valera))
+        {
+            return Forbid();
+        }
+
+        bool deleted = await _service.DeleteAsync(valeraId);
         if (!deleted)
         {
             return NotFound();
@@ -85,6 +96,7 @@ public class ValeraController : ControllerBase
 
         return NoContent();
     }
+
 
     [HttpPut("{id:int}")]
     public async Task<ActionResult<Valera>> Update(int id, ValeraCreateDto dto)

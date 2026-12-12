@@ -22,6 +22,7 @@ public class ValeraService
     public async Task<List<Valera>> GetMineAsync(int userId)
     {
         return await _context.Valeras.Where(valera => valera.OwnerUserId == userId).ToListAsync();
+
     }
 
     public async Task<Valera?> GetByIdAsync(int id)

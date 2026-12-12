@@ -1,0 +1,5 @@
+.env
+.env.render
+bin/
+obj/
+valera.db

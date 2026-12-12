@@ -1,3 +1,5 @@
+using System.Reflection.Metadata;
+
 namespace ValeraApi.Models;
 
 public class Valera
@@ -7,6 +9,8 @@ public class Valera
     public int Id { get; set; }
 
     public int? OwnerUserId { get; set; }
+
+    public User? OwnerUser { get; set; }
 
     public string Name { get; private set; } = DefaultName;
 

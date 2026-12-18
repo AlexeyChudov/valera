@@ -8,7 +8,7 @@ using ValeraApi.Services;
 namespace ValeraApi.Controllers;
 
 [ApiController]
-[Route("api/Valera")]
+[Route("api/valera")]
 [Authorize]
 public class ValeraController : ControllerBase
 {
@@ -19,7 +19,6 @@ public class ValeraController : ControllerBase
         _service = service;
     }
 
-    [Authorize(Roles = "User")]
     [HttpGet("my")]
     public async Task<ActionResult<List<Valera>>> GetMyValeras()
     {
@@ -57,7 +56,6 @@ public class ValeraController : ControllerBase
 
 
     [HttpPost]
-    [Authorize("User")]
     public async Task<ActionResult<Valera>> Create(ValeraCreateDto req)
     {
         Valera valera = new Valera(
@@ -70,14 +68,14 @@ public class ValeraController : ControllerBase
         );
 
         var createdValera = await _service.CreateAsync(valera, CurrentUserId);
-        return Ok(createdValera);
+        return CreatedAtAction(nameof(GetById), new { id = createdValera.Id }, createdValera);
     }
 
 
-    [HttpDelete("id:int")]
-    public async Task<ActionResult> Delete(int valeraId)
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> Delete(int id)
     {
-        Valera? valera = await _service.GetByIdAsync(valeraId);
+        Valera? valera = await _service.GetByIdAsync(id);
         if (valera == null)
         {
             return NotFound();
@@ -88,7 +86,7 @@ public class ValeraController : ControllerBase
             return Forbid();
         }
 
-        bool deleted = await _service.DeleteAsync(valeraId);
+        bool deleted = await _service.DeleteAsync(id);
         if (!deleted)
         {
             return NotFound();

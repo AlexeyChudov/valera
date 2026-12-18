@@ -18,9 +18,25 @@ public class AuthController : ControllerBase
         _authService = authService;
     }
 
+
+    [AllowAnonymous]
+    [HttpPost("login")]
+    public async Task<ActionResult<AuthResponse>> Login(LoginRequest request)
+    {
+        AuthResponse? authed = await _authService.LoginAsync(request);
+        if (authed is null)
+        {
+            return Unauthorized();
+        }
+        return Ok(authed);
+
+
+
+    }
+
     [AllowAnonymous]
     [HttpPost("register")]
-    public async Task<IActionResult> Register(RegisterRequest request)
+    public async Task<ActionResult> Register(RegisterRequest request)
     {
         var registered = await _authService.RegisterAsync(request);
 
@@ -32,19 +48,7 @@ public class AuthController : ControllerBase
         return StatusCode(StatusCodes.Status201Created);
     }
 
-    [AllowAnonymous]
-    [HttpPost("login")]
-    public async Task<ActionResult<AuthResponse>> Login(LoginRequest request)
-    {
-        var response = await _authService.LoginAsync(request);
 
-        if (response is null)
-        {
-            return Unauthorized(new { error = "Неверный email или пароль." });
-        }
-
-        return Ok(response);
-    }
 
     [HttpGet("me")]
     public ActionResult<CurrentUserResponse> Me()

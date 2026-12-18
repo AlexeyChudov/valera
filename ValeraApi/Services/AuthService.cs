@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
 using ValeraApi.Data;
 using ValeraApi.DTOs;
@@ -21,38 +22,33 @@ public class AuthService
         _tokens = tokens;
     }
 
-    public async Task<bool> RegisterAsync(RegisterRequest request)
+    public async Task<bool> RegisterAsync(RegisterRequest requestData)
     {
-        var email = request.Email.Trim().ToLowerInvariant();
-
-        if (await _context.Users.AnyAsync(user => user.Email == email))
+        string email = requestData.Email.Trim().ToLowerInvariant();
+        User u = await _context.Users.SingleAsync(user => user.Email == requestData.Email);
+        if (u != null)
         {
             return false;
         }
-
-        var user = new User
-        {
-            Username = request.Username.Trim(),
-            Email = email,
-            Role = "User"
-        };
-
-        user.PasswordHash = _passwords.Hash(user, request.Password);
-        _context.Users.Add(user);
+        User created = new User(requestData.Username, requestData.Email);
+        string hash = _passwords.Hash(created, requestData.Password);
+        created.PasswordHash = hash;
+        _context.Users.Add(created);
         await _context.SaveChangesAsync();
         return true;
     }
 
     public async Task<AuthResponse?> LoginAsync(LoginRequest request)
     {
-        var email = request.Email.Trim().ToLowerInvariant();
-        var user = await _context.Users.SingleOrDefaultAsync(item => item.Email == email);
-
-        if (user is null || !_passwords.Verify(user, request.Password))
+        string email = request.Email.Trim().ToLowerInvariant();
+        User? user = await _context.Users.SingleOrDefaultAsync(u => u.Email == email);
+        if (user is null)
         {
             return null;
         }
-
-        return new AuthResponse(_tokens.CreateToken(user), user.Role);
+        _passwords.Verify(user, request.Password);
+        string token = _tokens.CreateToken(user);
+        var response = new AuthResponse(token, user.Role);
+        return response;
     }
 }

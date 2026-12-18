@@ -8,4 +8,15 @@ public class User
     public string PasswordHash { get; set; } = string.Empty;
     public string Role { get; set; } = "User";
     public ICollection<Valera> Valeras { get; set; } = new List<Valera>();
+
+    public User(string username, string email, string passwordHash)
+    {
+        Username = username;
+        Email = email;
+        PasswordHash = passwordHash;
+    }
+
+    public User(string username, string email) : this(username, email, "")
+    {
+    }
 }
